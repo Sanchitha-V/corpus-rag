@@ -1,0 +1,16 @@
+[project]
+name = "corpus-rag"
+version = "0.2.0"
+description = "Streamlit RAG engine with Sentence-Transformers, FAISS/NumPy retrieval, and Bloom's-tagged quiz generation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Sanchitha V" }]
+
+[project.urls]
+Repository = "https://github.com/Sanchitha-V/corpus-rag"
+Issues = "https://github.com/Sanchitha-V/corpus-rag/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

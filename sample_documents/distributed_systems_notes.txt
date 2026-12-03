@@ -1,0 +1,22 @@
+Distributed Systems and Consensus Protocols
+Lecture Overview - Postgraduate CS Curriculum
+
+1. Foundations of Distributed Systems
+A distributed system consists of autonomous computing nodes that communicate over an asynchronous, lossy network. Unlike centralized architectures, distributed systems lack shared memory and a global physical clock. Consequently, nodes must reach coordinated state transitions through explicit message passing.
+
+Key properties defined by Leslie Lamport include Safety (nothing bad happens, e.g., no two conflicting leaders are ever elected) and Liveness (something good eventually happens, e.g., requests are eventually acknowledged).
+
+2. The CAP Theorem & PACELC
+Eric Brewer's CAP Theorem asserts that in the presence of a network partition (P), a distributed system must choose between Consistency (C) and Availability (A). 
+Abadi extended this via PACELC: In a normal state (Else), there is an inherent trade-off between Latency (L) and Consistency (C).
+
+3. Consensus Protocols: Paxos and Raft
+Reaching consensus in an asynchronous network with crash-recovery failures (where up to f failures can be tolerated out of 2f + 1 nodes) is solved by protocols like Paxos and Raft.
+Raft decomposes consensus into three orthogonal subproblems:
+- Leader Election: Randomized election timeouts prevent split-vote deadlocks. A candidate requires majority quorum (N/2 + 1) votes.
+- Log Replication: The leader accepts client entries, appends them to its local write-ahead log (WAL), and pushes AppendEntries RPCs to follower replicas.
+- State Machine Safety: If a server has applied a log entry at a given index to its state machine, no other server will ever apply a different log entry for the same index.
+
+4. Vector Clocks and Causality
+Physical timestamps fail due to clock drift (mitigated only probabilistically by NTP/PTP). Lamport logical clocks assign monotonically increasing scalars to events, capturing strict partial orders: If event a causally precedes b (a -> b), then C(a) < C(b). 
+Vector clocks generalize this across N processes to capture concurrency: Two events a and b are concurrent (a || b) if neither V(a) <= V(b) nor V(b) <= V(a).

@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+venv
+.venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+results
+output
+recordings
+*.zip
